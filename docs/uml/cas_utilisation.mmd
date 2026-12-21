@@ -1,0 +1,16 @@
+flowchart LR
+    U["Acteur : Opérateur / plateforme"]
+    subgraph S["Moteur de mesures de trafic"]
+        A(["Enregistrer des mesures (put)"])
+        B(["Consulter (get, range, liste)"])
+        C(["Supprimer (erase, clear)"])
+        D(["Vérifier la cohérence (validate)"])
+        E(["Consulter les métriques"])
+        F(["Mesurer les performances"])
+    end
+    U --- A
+    U --- B
+    U --- C
+    U --- D
+    U --- E
+    U --- F

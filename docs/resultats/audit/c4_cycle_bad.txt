@@ -1,0 +1,35 @@
+
+=================================================================
+==748==ERROR: LeakSanitizer: detected memory leaks
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x7f2f110fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55bb5e2083b4 in std::__new_allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55bb5e206174 in std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198
+    #3 0x55bb5e206174 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #4 0x55bb5e206174 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98
+    #5 0x55bb5e2052f4 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<BadNode, std::allocator<void>>(BadNode*&, std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:969
+    #6 0x55bb5e2049c5 in std::__shared_ptr<BadNode, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:1712
+    #7 0x55bb5e203f2b in std::shared_ptr<BadNode>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr.h:464
+    #8 0x55bb5e202e89 in std::shared_ptr<BadNode> std::make_shared<BadNode>() /usr/include/c++/13/bits/shared_ptr.h:1010
+    #9 0x55bb5e2006df in main audit/c4_cycle.cpp:18
+    #10 0x7f2f1002a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7f2f1002a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x55bb5e200424 in _start (/home/claude/trafic/build-audit/c4_cycle+0x11424) (BuildId: 8cb25a574a6334c9b2fa47f0ae5ebb3f896c4807)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x7f2f110fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55bb5e2083b4 in std::__new_allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55bb5e206174 in std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198
+    #3 0x55bb5e206174 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #4 0x55bb5e206174 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<BadNode, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98
+    #5 0x55bb5e2052f4 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<BadNode, std::allocator<void>>(BadNode*&, std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:969
+    #6 0x55bb5e2049c5 in std::__shared_ptr<BadNode, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:1712
+    #7 0x55bb5e203f2b in std::shared_ptr<BadNode>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr.h:464
+    #8 0x55bb5e202e89 in std::shared_ptr<BadNode> std::make_shared<BadNode>() /usr/include/c++/13/bits/shared_ptr.h:1010
+    #9 0x55bb5e2006b1 in main audit/c4_cycle.cpp:17
+    #10 0x7f2f1002a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7f2f1002a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x55bb5e200424 in _start (/home/claude/trafic/build-audit/c4_cycle+0x11424) (BuildId: 8cb25a574a6334c9b2fa47f0ae5ebb3f896c4807)
+
+SUMMARY: AddressSanitizer: 64 byte(s) leaked in 2 allocation(s).

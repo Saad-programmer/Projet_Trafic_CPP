@@ -1,0 +1,18 @@
+rehash effectue : 1
+/usr/include/c++/13/debug/safe_iterator.h:312:
+In function:
+    gnu_debug::_Safe_iterator<_Iterator, _Sequence, _Category>::pointer 
+    gnu_debug::_Safe_iterator<_Iterator, _Sequence, _Category>::operator->() 
+    const [with _Iterator = std::detail::_Node_iterator<std::pair<const int, 
+    double>, false, false>; _Sequence = std::debug::unordered_map<int, 
+    double>; _Category = std::forward_iterator_tag; pointer = 
+    std::pair<const int, double>*]
+
+Error: attempt to dereference a singular iterator.
+
+Objects involved in the operation:
+    iterator "this" @ 0x7ffd4bb8ee40 {
+      type = std::detail::_Node_iterator<std::pair<int const, double>, false, false> (mutable iterator);
+      state = singular;
+      references sequence with type 'std::debug::unordered_map<int, double, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<int const, double> > >' @ 0x7ffd4bb8eea0
+    }

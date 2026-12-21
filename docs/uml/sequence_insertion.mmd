@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor C as Client
+    participant E as StorageEngine
+    participant D as InstrumentedStorage
+    participant H as HybridStorage
+    participant P as primary_ (hachage)
+    participant O as ordered_ (arbre)
+    C->>E: put(id, data)
+    E->>D: put(id, data)
+    D->>H: put(id, data)
+    H->>H: checkKey, checkData
+    H->>P: find(id)
+    alt clé existante
+        H->>P: remplace la valeur sur place
+        H-->>C: false
+    else nouvelle clé
+        H->>P: emplace(id, data)
+        H->>O: emplace(id, adresse)
+        alt succès
+            H-->>C: true
+        else exception (mémoire)
+            H->>P: erase(it) : rollback
+            H-->>C: exception relancée
+        end
+    end

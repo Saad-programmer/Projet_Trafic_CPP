@@ -1,0 +1,74 @@
+=================================================================
+==725==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000000078 at pc 0x556084296c85 bp 0x7ffe62390c30 sp 0x7ffe62390c20
+READ of size 8 at 0x504000000078 thread T0
+    #0 0x556084296c84 in main audit/c1_iterator_erase.cpp:12
+    #1 0x7f8f6302a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x7f8f6302a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x556084296524 in _start (/home/claude/trafic/build-audit/c1_iterator_erase+0xb524) (BuildId: 272bc7ffd5370b9bef3a60970ed0d43a9e99380b)
+
+0x504000000078 is located 40 bytes inside of 48-byte region [0x504000000050,0x504000000080)
+freed by thread T0 here:
+    #0 0x7f8f640ff5e8 in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:164
+    #1 0x55608429d3be in std::__new_allocator<std::_Rb_tree_node<std::pair<int const, double> > >::deallocate(std::_Rb_tree_node<std::pair<int const, double> >*, unsigned long) /usr/include/c++/13/bits/new_allocator.h:172
+    #2 0x55608429b75c in std::allocator<std::_Rb_tree_node<std::pair<int const, double> > >::deallocate(std::_Rb_tree_node<std::pair<int const, double> >*, unsigned long) /usr/include/c++/13/bits/allocator.h:210
+    #3 0x55608429b75c in std::allocator_traits<std::allocator<std::_Rb_tree_node<std::pair<int const, double> > > >::deallocate(std::allocator<std::_Rb_tree_node<std::pair<int const, double> > >&, std::_Rb_tree_node<std::pair<int const, double> >*, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:517
+    #4 0x55608429b75c in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_put_node(std::_Rb_tree_node<std::pair<int const, double> >*) /usr/include/c++/13/bits/stl_tree.h:567
+    #5 0x556084299443 in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_drop_node(std::_Rb_tree_node<std::pair<int const, double> >*) /usr/include/c++/13/bits/stl_tree.h:634
+    #6 0x556084299bdb in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_erase_aux(std::_Rb_tree_const_iterator<std::pair<int const, double> >) /usr/include/c++/13/bits/stl_tree.h:2496
+    #7 0x5560842989a5 in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::erase[abi:cxx11](std::_Rb_tree_iterator<std::pair<int const, double> >) /usr/include/c++/13/bits/stl_tree.h:1210
+    #8 0x556084297b05 in std::map<int, double, std::less<int>, std::allocator<std::pair<int const, double> > >::erase[abi:cxx11](std::_Rb_tree_iterator<std::pair<int const, double> >) /usr/include/c++/13/bits/stl_map.h:1088
+    #9 0x556084296b2e in main audit/c1_iterator_erase.cpp:11
+    #10 0x7f8f6302a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7f8f6302a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x556084296524 in _start (/home/claude/trafic/build-audit/c1_iterator_erase+0xb524) (BuildId: 272bc7ffd5370b9bef3a60970ed0d43a9e99380b)
+
+previously allocated by thread T0 here:
+    #0 0x7f8f640fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55608429d59f in std::__new_allocator<std::_Rb_tree_node<std::pair<int const, double> > >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55608429d1dc in std::allocator<std::_Rb_tree_node<std::pair<int const, double> > >::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198
+    #3 0x55608429d1dc in std::allocator_traits<std::allocator<std::_Rb_tree_node<std::pair<int const, double> > > >::allocate(std::allocator<std::_Rb_tree_node<std::pair<int const, double> > >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #4 0x55608429d1dc in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_get_node() /usr/include/c++/13/bits/stl_tree.h:563
+    #5 0x55608429ce71 in std::_Rb_tree_node<std::pair<int const, double> >* std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_create_node<std::pair<int const, double> const&>(std::pair<int const, double> const&) /usr/include/c++/13/bits/stl_tree.h:613
+    #6 0x55608429c90c in std::_Rb_tree_node<std::pair<int const, double> >* std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_Alloc_node::operator()<std::pair<int const, double> const&>(std::pair<int const, double> const&) const /usr/include/c++/13/bits/stl_tree.h:531
+    #7 0x55608429b2cd in std::_Rb_tree_iterator<std::pair<int const, double> > std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_insert_<std::pair<int const, double> const&, std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_Alloc_node>(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::pair<int const, double> const&, std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_Alloc_node&) /usr/include/c++/13/bits/stl_tree.h:1831
+    #8 0x5560842991e3 in std::_Rb_tree_iterator<std::pair<int const, double> > std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_insert_unique_<std::pair<int const, double> const&, std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_Alloc_node>(std::_Rb_tree_const_iterator<std::pair<int const, double> >, std::pair<int const, double> const&, std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_Alloc_node&) /usr/include/c++/13/bits/stl_tree.h:2284
+    #9 0x55608429814b in std::enable_if<std::is_same<std::pair<int const, double>, std::iterator_traits<std::pair<int const, double> const*>::value_type>::value, void>::type std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::allocator<std::pair<int const, double> > >::_M_insert_range_unique<std::pair<int const, double> const*>(std::pair<int const, double> const*, std::pair<int const, double> const*) /usr/include/c++/13/bits/stl_tree.h:1104
+    #10 0x55608429772f in std::map<int, double, std::less<int>, std::allocator<std::pair<int const, double> > >::map(std::initializer_list<std::pair<int const, double> >, std::less<int> const&, std::allocator<std::pair<int const, double> > const&) /usr/include/c++/13/bits/stl_map.h:244
+    #11 0x5560842969c0 in main audit/c1_iterator_erase.cpp:8
+    #12 0x7f8f6302a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #13 0x7f8f6302a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #14 0x556084296524 in _start (/home/claude/trafic/build-audit/c1_iterator_erase+0xb524) (BuildId: 272bc7ffd5370b9bef3a60970ed0d43a9e99380b)
+
+SUMMARY: AddressSanitizer: heap-use-after-free audit/c1_iterator_erase.cpp:12 in main
+Shadow bytes around the buggy address:
+  0x503ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x504000000000: fa fa 00 00 00 00 00 00 fa fa fd fd fd fd fd[fd]
+  0x504000000080: fa fa 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x504000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==725==ABORTING

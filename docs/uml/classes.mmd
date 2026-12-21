@@ -1,0 +1,74 @@
+classDiagram
+    direction TB
+    class SensorData {
+        +double speed
+        +double flow
+        +double occupancy
+    }
+    class StorageEngine {
+        <<facade>>
+        -EngineConfig config_
+        -CountingResource upstreamCounter_
+        -unique_ptr~memory_resource~ pool_
+        -CountingResource containerCounter_
+        -unique_ptr~IStorage~ storage_
+        +put(id, data) bool
+        +get(id) optional
+        +erase(id) bool
+        +range(low, high) Entries
+        +forEachOrdered(visit)
+        +size() size_t
+        +clear()
+        +validate() bool
+        +metrics() optional~Metrics~
+        +memoryReport() optional~MemoryReport~
+    }
+    class IStorage {
+        <<interface>>
+        +put(id, data) bool*
+        +get(id) optional*
+        +erase(id) bool*
+        +range(low, high) Entries*
+        +forEachOrdered(visit)*
+        +size() size_t*
+        +clear()*
+        +validate() bool*
+        +name() string*
+    }
+    class TreeStorage {
+        -pmr_map~int,SensorData~ data_
+    }
+    class HashStorage {
+        -pmr_unordered_map~int,SensorData~ data_
+    }
+    class HybridStorage {
+        -pmr_unordered_map~int,SensorData~ primary_
+        -pmr_map~int,SensorData*~ ordered_
+    }
+    class InstrumentedStorage {
+        -unique_ptr~IStorage~ inner_
+        -Metrics metrics_
+        +metrics() Metrics
+    }
+    class StorageFactory {
+        +createStorage(type, resource) unique_ptr
+        +createEngine(config) unique_ptr
+    }
+    class CountingResource {
+        -memory_resource* upstream_
+        -MemoryStats stats_
+        +stats() MemoryStats
+    }
+    class memory_resource {
+        <<std pmr>>
+    }
+    StorageEngine *-- "1" IStorage
+    StorageEngine *-- "2" CountingResource
+    StorageEngine ..> StorageFactory
+    IStorage <|.. TreeStorage
+    IStorage <|.. HashStorage
+    IStorage <|.. HybridStorage
+    IStorage <|.. InstrumentedStorage
+    InstrumentedStorage *-- "1" IStorage
+    memory_resource <|-- CountingResource
+    HybridStorage ..> SensorData : possède

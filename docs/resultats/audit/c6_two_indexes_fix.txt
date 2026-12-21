@@ -1,0 +1,2 @@
+exception : panne simulee
+index hache=0 index ordonne=0 (coherent)

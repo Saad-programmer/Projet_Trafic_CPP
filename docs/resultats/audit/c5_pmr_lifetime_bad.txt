@@ -1,0 +1,77 @@
+=================================================================
+==757==ERROR: AddressSanitizer: heap-use-after-free on address 0x5190000000a0 at pc 0x560077d46e56 bp 0x7ffed192aab0 sp 0x7ffed192aaa0
+READ of size 4 at 0x5190000000a0 thread T0
+    #0 0x560077d46e55 in std::less<int>::operator()(int const&, int const&) const /usr/include/c++/13/bits/stl_function.h:408
+    #1 0x560077d4a076 in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::_M_lower_bound(std::_Rb_tree_node<std::pair<int const, double> >*, std::_Rb_tree_node_base*, int const&) /usr/include/c++/13/bits/stl_tree.h:1952
+    #2 0x560077d47e3c in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::lower_bound(int const&) /usr/include/c++/13/bits/stl_tree.h:1271
+    #3 0x560077d46b1e in std::map<int, double, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::lower_bound(int const&) /usr/include/c++/13/bits/stl_map.h:1309
+    #4 0x560077d45e8b in std::map<int, double, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::at(int const&) /usr/include/c++/13/bits/stl_map.h:551
+    #5 0x560077d43b31 in main audit/c5_pmr_lifetime.cpp:15
+    #6 0x7f428a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7f428a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x560077d43544 in _start (/home/claude/trafic/build-audit/c5_pmr_lifetime+0x15544) (BuildId: 7848db0b20d55de325e8a79bb525eecdf70be27d)
+
+0x5190000000a0 is located 32 bytes inside of 968-byte region [0x519000000080,0x519000000448)
+freed by thread T0 here:
+    #0 0x7f428b2ffdd5 in operator delete(void*, unsigned long, std::align_val_t) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:182
+    #1 0x7f428afb6f79 in std::pmr::unsynchronized_pool_resource::release() (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1b6f79) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 0x7f428afb7042 in std::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource() (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1b7042) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #3 0x7f428afb7074  (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1b7074) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #4 0x560077d466c3 in std::default_delete<std::pmr::unsynchronized_pool_resource>::operator()(std::pmr::unsynchronized_pool_resource*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #5 0x560077d475a4 in std::__uniq_ptr_impl<std::pmr::unsynchronized_pool_resource, std::default_delete<std::pmr::unsynchronized_pool_resource> >::reset(std::pmr::unsynchronized_pool_resource*) /usr/include/c++/13/bits/unique_ptr.h:211
+    #6 0x560077d45d0f in std::unique_ptr<std::pmr::unsynchronized_pool_resource, std::default_delete<std::pmr::unsynchronized_pool_resource> >::reset(std::pmr::unsynchronized_pool_resource*) /usr/include/c++/13/bits/unique_ptr.h:509
+    #7 0x560077d439c7 in main audit/c5_pmr_lifetime.cpp:14
+    #8 0x7f428a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x7f428a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x560077d43544 in _start (/home/claude/trafic/build-audit/c5_pmr_lifetime+0x15544) (BuildId: 7848db0b20d55de325e8a79bb525eecdf70be27d)
+
+previously allocated by thread T0 here:
+    #0 0x7f428b2feaf8 in operator new(unsigned long, std::align_val_t) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:107
+    #1 0x7f428afb61b3  (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1b61b3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 0x7f428afb792e in std::pmr::unsynchronized_pool_resource::do_allocate(unsigned long, unsigned long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x1b792e) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #3 0x560077d4454b in std::pmr::memory_resource::allocate(unsigned long, unsigned long) /usr/include/c++/13/bits/memory_resource.h:76
+    #4 0x560077d4ccee in std::pmr::polymorphic_allocator<std::_Rb_tree_node<std::pair<int const, double> > >::allocate(unsigned long) /usr/include/c++/13/bits/memory_resource.h:162
+    #5 0x560077d4c909 in std::allocator_traits<std::pmr::polymorphic_allocator<std::_Rb_tree_node<std::pair<int const, double> > > >::allocate(std::pmr::polymorphic_allocator<std::_Rb_tree_node<std::pair<int const, double> > >&, unsigned long) /usr/include/c++/13/bits/memory_resource.h:448
+    #6 0x560077d4bdf1 in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::_M_get_node() /usr/include/c++/13/bits/stl_tree.h:563
+    #7 0x560077d4a2a6 in std::_Rb_tree_node<std::pair<int const, double> >* std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::_M_create_node<std::piecewise_construct_t const&, std::tuple<int&&>, std::tuple<> >(std::piecewise_construct_t const&, std::tuple<int&&>&&, std::tuple<>&&) /usr/include/c++/13/bits/stl_tree.h:613
+    #8 0x560077d48331 in std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::_Auto_node::_Auto_node<std::piecewise_construct_t const&, std::tuple<int&&>, std::tuple<> >(std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >&, std::piecewise_construct_t const&, std::tuple<int&&>&&, std::tuple<>&&) /usr/include/c++/13/bits/stl_tree.h:1637
+    #9 0x560077d471fe in std::_Rb_tree_iterator<std::pair<int const, double> > std::_Rb_tree<int, std::pair<int const, double>, std::_Select1st<std::pair<int const, double> >, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int&&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, double> >, std::piecewise_construct_t const&, std::tuple<int&&>&&, std::tuple<>&&) /usr/include/c++/13/bits/stl_tree.h:2462
+    #10 0x560077d4599c in std::map<int, double, std::less<int>, std::pmr::polymorphic_allocator<std::pair<int const, double> > >::operator[](int&&) /usr/include/c++/13/bits/stl_map.h:532
+    #11 0x560077d4394a in main audit/c5_pmr_lifetime.cpp:13
+    #12 0x7f428a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #13 0x7f428a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #14 0x560077d43544 in _start (/home/claude/trafic/build-audit/c5_pmr_lifetime+0x15544) (BuildId: 7848db0b20d55de325e8a79bb525eecdf70be27d)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /usr/include/c++/13/bits/stl_function.h:408 in std::less<int>::operator()(int const&, int const&) const
+Shadow bytes around the buggy address:
+  0x518ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x518ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x518fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x518fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000000000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x519000000080: fd fd fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
+  0x519000000100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000000180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000000200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000000280: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000000300: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==757==ABORTING

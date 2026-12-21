@@ -1,0 +1,8 @@
+c1_iterator_erase      bad: code 1    fix: code 0   OK
+c2_rehash              bad: code 134  fix: code 0   OK
+c3_observer            bad: code 1    fix: code 0   OK
+c4_cycle               bad: code 1    fix: code 0   OK
+c5_pmr_lifetime        bad: code 1    fix: code 0   OK
+c6_two_indexes         bad: code 1    fix: code 0   OK
+c7_deep_destruction    bad: code 1    fix: code 0   OK
+c8_data_race           bad: code 66   fix: code 0   OK

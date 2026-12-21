@@ -1,0 +1,253 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==774==ERROR: AddressSanitizer: stack-overflow on address 0x7ffeb3ee1ff8 (pc 0x55ad2810e4e1 bp 0x7ffeb3ee2010 sp 0x7ffeb3ee1ff0 T0)
+    #0 0x55ad2810e4e1 in std::_Head_base<1ul, std::default_delete<Node>, true>::_M_head(std::_Head_base<1ul, std::default_delete<Node>, true>&) /usr/include/c++/13/tuple:125
+    #1 0x55ad2810e3cf in std::_Tuple_impl<1ul, std::default_delete<Node> >::_M_head(std::_Tuple_impl<1ul, std::default_delete<Node> >&) /usr/include/c++/13/tuple:497
+    #2 0x55ad2810e308 in std::default_delete<Node>& std::__get_helper<1ul, std::default_delete<Node>>(std::_Tuple_impl<1ul, std::default_delete<Node>>&) /usr/include/c++/13/tuple:1788
+    #3 0x55ad2810e1e2 in std::tuple_element<1ul, std::tuple<Node*, std::default_delete<Node> > >::type& std::get<1ul, Node*, std::default_delete<Node> >(std::tuple<Node*, std::default_delete<Node> >&) /usr/include/c++/13/tuple:1804
+    #4 0x55ad2810def9 in std::__uniq_ptr_impl<Node, std::default_delete<Node> >::_M_deleter() /usr/include/c++/13/bits/unique_ptr.h:201
+    #5 0x55ad2810da11 in std::unique_ptr<Node, std::default_delete<Node> >::get_deleter() /usr/include/c++/13/bits/unique_ptr.h:476
+    #6 0x55ad2810d43a in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #7 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #8 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #9 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #10 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #11 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #12 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #13 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #14 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #15 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #16 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #17 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #18 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #19 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #20 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #21 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #22 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #23 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #24 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #25 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #26 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #27 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #28 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #29 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #30 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #31 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #32 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #33 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #34 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #35 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #36 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #37 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #38 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #39 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #40 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #41 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #42 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #43 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #44 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #45 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #46 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #47 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #48 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #49 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #50 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #51 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #52 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #53 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #54 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #55 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #56 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #57 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #58 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #59 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #60 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #61 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #62 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #63 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #64 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #65 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #66 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #67 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #68 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #69 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #70 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #71 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #72 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #73 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #74 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #75 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #76 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #77 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #78 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #79 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #80 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #81 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #82 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #83 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #84 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #85 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #86 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #87 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #88 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #89 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #90 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #91 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #92 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #93 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #94 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #95 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #96 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #97 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #98 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #99 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #100 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #101 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #102 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #103 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #104 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #105 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #106 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #107 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #108 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #109 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #110 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #111 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #112 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #113 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #114 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #115 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #116 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #117 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #118 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #119 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #120 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #121 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #122 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #123 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #124 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #125 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #126 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #127 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #128 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #129 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #130 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #131 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #132 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #133 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #134 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #135 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #136 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #137 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #138 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #139 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #140 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #141 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #142 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #143 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #144 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #145 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #146 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #147 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #148 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #149 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #150 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #151 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #152 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #153 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #154 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #155 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #156 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #157 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #158 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #159 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #160 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #161 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #162 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #163 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #164 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #165 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #166 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #167 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #168 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #169 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #170 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #171 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #172 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #173 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #174 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #175 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #176 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #177 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #178 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #179 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #180 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #181 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #182 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #183 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #184 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #185 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #186 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #187 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #188 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #189 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #190 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #191 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #192 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #193 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #194 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #195 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #196 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #197 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #198 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #199 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #200 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #201 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #202 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #203 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #204 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #205 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #206 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #207 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #208 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #209 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #210 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #211 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #212 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #213 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #214 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #215 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #216 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #217 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #218 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #219 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #220 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #221 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #222 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #223 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #224 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #225 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #226 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #227 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #228 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #229 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #230 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #231 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #232 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #233 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #234 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #235 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #236 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #237 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #238 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #239 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #240 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #241 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #242 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #243 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+    #244 0x55ad2810dadf in Node::~Node() audit/c7_deep_destruction.cpp:6
+    #245 0x55ad2810db32 in std::default_delete<Node>::operator()(Node*) const /usr/include/c++/13/bits/unique_ptr.h:99
+    #246 0x55ad2810d4b8 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr() /usr/include/c++/13/bits/unique_ptr.h:404
+
+SUMMARY: AddressSanitizer: stack-overflow /usr/include/c++/13/tuple:125 in std::_Head_base<1ul, std::default_delete<Node>, true>::_M_head(std::_Head_base<1ul, std::default_delete<Node>, true>&)
+==774==ABORTING

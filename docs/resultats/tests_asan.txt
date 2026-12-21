@@ -1,0 +1,12 @@
+[ OK ] moteur vide
+[ OK ] insertion, mise a jour, suppression
+[ OK ] intervalles et ordre
+[ OK ] donnees invalides
+[ OK ] operations aleatoires + invariants
+[ OK ] injection d'exceptions (tree)
+[ OK ] injection d'exceptions (hash)
+[ OK ] injection d'exceptions (hybrid)
+[ OK ] remplacement sans memoire
+[ OK ] hybride apres rehash
+[ OK ] metriques et memoire
+3964 verifications, 0 echec(s)

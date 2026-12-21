@@ -1,0 +1,59 @@
+
+=== Moteur trafic [hybrid] 0 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : 20 capteurs de demonstration charges.
+
+=== Moteur trafic [hybrid] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Invariants OK.
+
+=== Moteur trafic [hybrid] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Min : Max : #20 vitesse=45.5585 km/h, debit=616.026 veh/h, occupation=26.3871 %
+#30 vitesse=8.67434 km/h, debit=838.744 veh/h, occupation=1.59104 %
+#40 vitesse=52.7765 km/h, debit=1737.6 veh/h, occupation=33.0839 %
+#50 vitesse=39.2942 km/h, debit=1348.66 veh/h, occupation=67.2317 %
+#60 vitesse=69.4032 km/h, debit=691.946 veh/h, occupation=92.9528 %
+
+=== Moteur trafic [hybrid] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : put   : 20 appels, 18014.8 ns en moyenne
+get   : 0 appels, 0 ns
+erase : 0 appels, 0 ns
+range : 1 appels, 65022 ns
+Conteneurs : 42 allocations, 1 liberations, 1992 octets en cours
+Amont      : 42 allocations, 1992 octets en cours
+
+=== Moteur trafic [hybrid] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Strategie (1=tree 2=hash 3=hybrid) : Allocateur (1=standard 2=pool 3=monotonic) : 
+=== Moteur trafic [tree] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Invariants OK.
+
+=== Moteur trafic [tree] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Id : Vitesse (km/h) : Debit (veh/h) : Occupation (%) : Erreur : vitesse hors de la plage [0, 300]
+
+=== Moteur trafic [tree] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Id :   -> entrez un nombre entier.
+Id : Cle absente.
+
+=== Moteur trafic [tree] 20 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : Moteur vide.
+
+=== Moteur trafic [tree] 0 capteur(s) ===
+1.put 2.get 3.erase 4.range 5.liste ordonnee 6.clear
+7.validate 8.metriques 9.changer de moteur 10.demo 0.quitter
+Choix : 
